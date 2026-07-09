@@ -240,13 +240,13 @@ Credits Updated
 ![Dashboard](screenshots/dashboard.png)
 
 ### Pricing Page
-![Pricing](screenshots/pricing.png)
+![Pricing](screenshots/Pricing.png)
 
 ### Payment Page
 ![Payment Page](screenshots/paymentpage.png)
 
 ### Payment Success
-![Payment Success](screenshots/paymentsuccess.png)
+![Payment Success](screenshots/PaymentSuccess.png)
 
 ### Share Link
 ![Share Link](screenshots/sharelink.png)
