@@ -228,16 +228,28 @@ Credits Updated
 
 ---
 
-# 📸 Screenshots
+## 📸 Screenshots
 
-Add screenshots for:
+### Homepage
+![Homepage](screenshots/homepage.png)
 
-- Landing Page
-- Dashboard
-- Upload
-- My Files
-- Transactions
-- Subscription
+### Login Page
+![Login Page](screenshots/loginpage.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Pricing Page
+![Pricing](screenshots/pricing.png)
+
+### Payment Page
+![Payment Page](screenshots/paymentpage.png)
+
+### Payment Success
+![Payment Success](screenshots/paymentsuccess.png)
+
+### Share Link
+![Share Link](screenshots/sharelink.png)
 
 ---
 
