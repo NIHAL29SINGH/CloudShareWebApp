@@ -15,7 +15,7 @@ import {useEffect} from "react";
 import {Toaster} from "react-hot-toast";
 import {UserCreditsProvider} from "./context/UserCreditsContext.jsx";
 import PublicFileView from "./pages/PublicFileView.jsx";
-import {setGetToken} from "./services/apiClient";
+import {setGetToken} from "./util/apiClient";
 
 const App = () => {
 
