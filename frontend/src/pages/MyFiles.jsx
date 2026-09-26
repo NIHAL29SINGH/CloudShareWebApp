@@ -47,17 +47,38 @@ const MyFiles = () => {
     }
 
     //Toggles the public/private status of a file
-    const togglePublic = async (fileToUpdate) => {
-        try {
-            const token = await getToken();
-            await apiClient.patch(apiEndpoints.TOGGLE_FILE(fileToUpdate.id), {}, {headers: {Authorization: `Bearer ${token}`}});
-            console.log('data', fileToUpdate);
-            setFiles(files.map((file) => file.id === fileToUpdate.id ? {...file, isPublic: !file.isPublic}: file));
-        }catch (error) {
-            console.error('Error toggling file status', error);
-            toast.error('Error toggling file status: ', error.message);
-        }
-    }
+   const togglePublic = async (fileToUpdate) => {
+       try {
+           const token = await getToken();
+
+           const response = await apiClient.patch(
+               apiEndpoints.TOGGLE_FILE(fileToUpdate.id),
+               {},
+               {
+                   headers: {
+                       Authorization: `Bearer ${token}`
+                   }
+               }
+           );
+
+           const updatedFile = response.data;
+
+           setFiles((currentFiles) =>
+               currentFiles.map((file) =>
+                   file.id === updatedFile.id
+                       ? updatedFile
+                       : file
+               )
+           );
+
+       } catch (error) {
+           console.error("Error toggling file status:", error);
+           toast.error(
+               error.response?.data?.message ||
+               "Error changing file sharing status"
+           );
+       }
+   };
 
     //Handle file download
     const handleDownload = async (file) => {
