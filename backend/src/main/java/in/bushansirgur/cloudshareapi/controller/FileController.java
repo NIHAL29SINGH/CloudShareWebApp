@@ -128,4 +128,36 @@ public class FileController {
 
         return ResponseEntity.ok(file);
     }
+
+@GetMapping("/public/download/{id}")
+    public ResponseEntity<Resource> downloadPublic(
+            @PathVariable String id
+    ) {
+
+        FileMetadataDTO file =
+                fileMetadataService.getPublicFile(id);
+
+        InputStream inputStream =
+                fileMetadataService.getPublicFileInputStream(id);
+
+        Resource resource =
+                new InputStreamResource(inputStream);
+
+        String contentType = file.getType();
+
+        if (contentType == null || contentType.isBlank()) {
+            contentType =
+                    MediaType.APPLICATION_OCTET_STREAM_VALUE;
+        }
+
+        return ResponseEntity.ok()
+                .contentType(
+                        MediaType.parseMediaType(contentType)
+                )
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        "attachment; filename=\"" + file.getName() + "\""
+                )
+                .body(resource);
+    }
 }

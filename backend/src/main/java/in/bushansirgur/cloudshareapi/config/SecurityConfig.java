@@ -87,7 +87,7 @@ public class SecurityConfig {
                 new CorsConfiguration();
 
         config.setAllowedOrigins(
-                List.of("http://localhost:5173")
+                List.of("http://localhost:5173", "http://85.211.254.116:5173")
         );
 
         config.setAllowedMethods(

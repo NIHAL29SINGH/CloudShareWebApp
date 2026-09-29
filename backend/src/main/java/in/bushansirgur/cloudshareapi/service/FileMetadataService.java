@@ -376,4 +376,34 @@ public class FileMetadataService {
                 .uploadedAt(fileMetadataDocument.getUploadedAt())
                 .build();
     }
+
+/**
+     * Get the actual file stream for a public file.
+     */
+    public InputStream getPublicFileInputStream(String id) {
+
+        FileMetadataDocument file =
+                fileMetadataRepository.findById(id)
+                        .orElseThrow(
+                                () -> new RuntimeException("File not found")
+                        );
+
+        if (!Boolean.TRUE.equals(file.getIsPublic())) {
+            throw new RuntimeException("File is not public");
+        }
+
+        try {
+            return minioClient.getObject(
+                    GetObjectArgs.builder()
+                            .bucket(bucketName)
+                            .object(file.getFileLocation())
+                            .build()
+            );
+        } catch (Exception e) {
+            throw new RuntimeException(
+                    "Error retrieving public file from MinIO",
+                    e
+            );
+        }
+    }
 }

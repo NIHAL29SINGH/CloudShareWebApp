@@ -44,7 +44,7 @@ const PublicFileView = () => {
         try {
             // This endpoint might also require a token depending on your backend setup
             const response = await apiClient.get(
-                apiEndpoints.DOWNLOAD_FILE(fileId),
+                apiEndpoints.PUBLIC_FILE_DOWNLOAD(fileId),
                 {
                     responseType: "blob",
                 }
