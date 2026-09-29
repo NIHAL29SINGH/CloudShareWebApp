@@ -1,0 +1,27 @@
+name: Deploy CloudShare to Azure
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Azure VM
+        env:
+          AZURE_HOST: ${{ secrets.AZURE_HOST }}
+          AZURE_USERNAME: ${{ secrets.AZURE_USERNAME }}
+          AZURE_SSH_KEY: ${{ secrets.AZURE_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$AZURE_SSH_KEY" > ~/.ssh/azure_deploy_key
+          chmod 600 ~/.ssh/azure_deploy_key
+
+          ssh-keyscan -H "$AZURE_HOST" >> ~/.ssh/known_hosts
+
+          ssh -i ~/.ssh/azure_deploy_key \
+            "$AZURE_USERNAME@$AZURE_HOST" \
+            'cd ~/CloudShareWebApp && git pull origin main && docker compose build && docker compose up -d'
