@@ -1,4 +1,4 @@
-package in.bushansirgur.cloudshareapi.exceptions;
+package in.nihalsingh.cloudshareapi.exceptions;
 
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;

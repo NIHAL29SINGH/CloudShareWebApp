@@ -1,9 +1,9 @@
-package in.bushansirgur.cloudshareapi.controller;
+package in.nihalsingh.cloudshareapi.controller;
 
-import in.bushansirgur.cloudshareapi.document.UserCredits;
-import in.bushansirgur.cloudshareapi.dto.FileMetadataDTO;
-import in.bushansirgur.cloudshareapi.service.FileMetadataService;
-import in.bushansirgur.cloudshareapi.service.UserCreditsService;
+import in.nihalsingh.cloudshareapi.document.UserCredits;
+import in.nihalsingh.cloudshareapi.dto.FileMetadataDTO;
+import in.nihalsingh.cloudshareapi.service.FileMetadataService;
+import in.nihalsingh.cloudshareapi.service.UserCreditsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;

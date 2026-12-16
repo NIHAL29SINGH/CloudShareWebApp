@@ -1,13 +1,13 @@
-package in.bushansirgur.cloudshareapi.service;
+package in.nihalsingh.cloudshareapi.service;
 
 import com.fasterxml.jackson.databind.util.JSONPObject;
 import com.razorpay.Order;
 import com.razorpay.RazorpayClient;
-import in.bushansirgur.cloudshareapi.document.PaymentTransaction;
-import in.bushansirgur.cloudshareapi.document.ProfileDocument;
-import in.bushansirgur.cloudshareapi.dto.PaymentDTO;
-import in.bushansirgur.cloudshareapi.dto.PaymentVerificationDTO;
-import in.bushansirgur.cloudshareapi.repository.PaymentTransactionRepository;
+import in.nihalsingh.cloudshareapi.document.PaymentTransaction;
+import in.nihalsingh.cloudshareapi.document.ProfileDocument;
+import in.nihalsingh.cloudshareapi.dto.PaymentDTO;
+import in.nihalsingh.cloudshareapi.dto.PaymentVerificationDTO;
+import in.nihalsingh.cloudshareapi.repository.PaymentTransactionRepository;
 import lombok.RequiredArgsConstructor;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Value;

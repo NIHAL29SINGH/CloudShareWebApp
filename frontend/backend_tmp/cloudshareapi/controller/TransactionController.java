@@ -1,9 +1,9 @@
-package in.bushansirgur.cloudshareapi.controller;
+package in.nihalsingh.cloudshareapi.controller;
 
-import in.bushansirgur.cloudshareapi.document.PaymentTransaction;
-import in.bushansirgur.cloudshareapi.document.ProfileDocument;
-import in.bushansirgur.cloudshareapi.repository.PaymentTransactionRepository;
-import in.bushansirgur.cloudshareapi.service.ProfileService;
+import in.nihalsingh.cloudshareapi.document.PaymentTransaction;
+import in.nihalsingh.cloudshareapi.document.ProfileDocument;
+import in.nihalsingh.cloudshareapi.repository.PaymentTransactionRepository;
+import in.nihalsingh.cloudshareapi.service.ProfileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

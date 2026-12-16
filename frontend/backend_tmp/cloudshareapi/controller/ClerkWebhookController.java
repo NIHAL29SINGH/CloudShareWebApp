@@ -1,10 +1,10 @@
-package in.bushansirgur.cloudshareapi.controller;
+package in.nihalsingh.cloudshareapi.controller;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import in.bushansirgur.cloudshareapi.dto.ProfileDTO;
-import in.bushansirgur.cloudshareapi.service.ProfileService;
-import in.bushansirgur.cloudshareapi.service.UserCreditsService;
+import in.nihalsingh.cloudshareapi.dto.ProfileDTO;
+import in.nihalsingh.cloudshareapi.service.ProfileService;
+import in.nihalsingh.cloudshareapi.service.UserCreditsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;

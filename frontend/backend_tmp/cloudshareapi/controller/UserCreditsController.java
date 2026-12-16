@@ -1,8 +1,8 @@
-package in.bushansirgur.cloudshareapi.controller;
+package in.nihalsingh.cloudshareapi.controller;
 
-import in.bushansirgur.cloudshareapi.document.UserCredits;
-import in.bushansirgur.cloudshareapi.dto.UserCreditsDTO;
-import in.bushansirgur.cloudshareapi.service.UserCreditsService;
+import in.nihalsingh.cloudshareapi.document.UserCredits;
+import in.nihalsingh.cloudshareapi.dto.UserCreditsDTO;
+import in.nihalsingh.cloudshareapi.service.UserCreditsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

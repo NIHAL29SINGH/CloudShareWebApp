@@ -1,4 +1,4 @@
-package in.bushansirgur.cloudshareapi.controller;
+package in.nihalsingh.cloudshareapi.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

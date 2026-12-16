@@ -1,9 +1,9 @@
-package in.bushansirgur.cloudshareapi.service;
+package in.nihalsingh.cloudshareapi.service;
 
-import in.bushansirgur.cloudshareapi.document.FileMetadataDocument;
-import in.bushansirgur.cloudshareapi.document.ProfileDocument;
-import in.bushansirgur.cloudshareapi.dto.FileMetadataDTO;
-import in.bushansirgur.cloudshareapi.repository.FileMetadataRepository;
+import in.nihalsingh.cloudshareapi.document.FileMetadataDocument;
+import in.nihalsingh.cloudshareapi.document.ProfileDocument;
+import in.nihalsingh.cloudshareapi.dto.FileMetadataDTO;
+import in.nihalsingh.cloudshareapi.repository.FileMetadataRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;

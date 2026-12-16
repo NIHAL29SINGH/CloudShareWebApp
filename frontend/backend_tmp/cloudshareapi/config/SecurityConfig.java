@@ -1,6 +1,6 @@
-package in.bushansirgur.cloudshareapi.config;
+package in.nihalsingh.cloudshareapi.config;
 
-import in.bushansirgur.cloudshareapi.security.ClerkJwtAuthFilter;
+import in.nihalsingh.cloudshareapi.security.ClerkJwtAuthFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

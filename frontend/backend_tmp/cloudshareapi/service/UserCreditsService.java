@@ -1,7 +1,7 @@
-package in.bushansirgur.cloudshareapi.service;
+package in.nihalsingh.cloudshareapi.service;
 
-import in.bushansirgur.cloudshareapi.document.UserCredits;
-import in.bushansirgur.cloudshareapi.repository.UserCreditsRepository;
+import in.nihalsingh.cloudshareapi.document.UserCredits;
+import in.nihalsingh.cloudshareapi.repository.UserCreditsRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
