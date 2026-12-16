@@ -6,6 +6,7 @@ import {apiEndpoints} from "../util/apiEndpoints.js";
 import toast from "react-hot-toast";
 import {CheckCircle2, Copy, Download, File, Info, Share2, ShieldCheck} from "lucide-react";
 import LinkShareModal from "../components/LinkShareModal.jsx";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 
 const PublicFileView = () => {
     const [file, setFile] = useState(null);
@@ -121,12 +122,15 @@ const PublicFileView = () => {
                             <span className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:block">A file was shared with you</span>
                         </div>
                     </div>
-                    <button
-                        onClick={openShareModal}
-                        className="soft-button inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 hover:border-violet-200 hover:bg-violet-50 sm:px-4 sm:text-sm"
-                    >
-                        <Copy size={16} /> Copy link
-                    </button>
+                    <div className="flex items-center gap-2">
+                        <ThemeToggle />
+                        <button
+                            onClick={openShareModal}
+                            className="soft-button inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 hover:border-violet-200 hover:bg-violet-50 sm:px-4 sm:text-sm"
+                        >
+                            <Copy size={16} /> Copy link
+                        </button>
+                    </div>
                 </div>
             </header>
 

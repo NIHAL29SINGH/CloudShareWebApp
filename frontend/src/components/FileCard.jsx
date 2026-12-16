@@ -38,7 +38,7 @@ const FileCard = ({file, onDelete, onTogglePublic, onDownload, onShareLink}) => 
         <div
             className="surface-card group relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
             {/* File preview area */}
-            <div className="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-[#f3f0ff] via-[#f7f6ff] to-[#e9eaff] p-4">
+            <div className="file-card-preview relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-[#f3f0ff] via-[#f7f6ff] to-[#e9eaff] p-4">
                 <div className="ambient-orb absolute h-24 w-24 rounded-full bg-white/70 blur-2xl" />
                 <div className="relative grid h-16 w-16 place-items-center rounded-[22px] border border-white/80 bg-white/75 shadow-xl shadow-violet-900/5">
                     {getFileIcon(file)}

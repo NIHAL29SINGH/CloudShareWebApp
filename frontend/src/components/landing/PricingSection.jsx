@@ -9,14 +9,14 @@ const PricingSection = ({pricingPlans, openSignUp}) => {
                         Simple, Transparent Pricing
                     </h2>
                     <p className="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
-                        Choose the plan that's right for you
+                        Choose the plan that&apos;s right for you
                     </p>
                 </div>
 
                 <div className="mt-16 space-y-12 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-8">
                     {pricingPlans.map((plan, index) => (
-                        <div key={index} className={`flex flex-col rounded-lg shadow-lg overflow-hidden ${plan.highlighted ? 'border-2 border-purple-500 transform scale-105': 'border border-gray-200'}`}>
-                            <div className={`px-6 py-8 bg-white ${plan.highlighted ? 'bg-gradient-to-br from-purple-50 to-white': ''}`}>
+                        <div key={index} className={`pricing-plan flex flex-col rounded-lg shadow-lg overflow-hidden ${plan.highlighted ? 'is-highlighted border-2 border-purple-500 transform scale-105': 'border border-gray-200'}`}>
+                            <div className={`pricing-plan-header px-6 py-8 bg-white ${plan.highlighted ? 'bg-gradient-to-br from-purple-50 to-white': ''}`}>
                                 <div className="flex justify-between items-center">
                                     <h3 className="text-2xl font-medium text-gray-900">
                                         {plan.name}
