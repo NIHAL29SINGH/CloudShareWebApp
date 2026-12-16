@@ -1,5 +1,7 @@
 name: Deploy CloudShare to Azure
 
+permissions: {}
+
 on:
   push:
     branches:
@@ -7,7 +9,7 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Deploy to Azure VM
