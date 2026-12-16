@@ -2,7 +2,7 @@ import DashboardLayout from "../layout/DashboardLayout.jsx";
 import {useContext, useState} from "react";
 import {useAuth} from "@clerk/clerk-react";
 import {UserCreditsContext} from "../context/UserCreditsContext.jsx";
-import {AlertCircle} from "lucide-react";
+import {AlertCircle, CheckCircle2, Info} from "lucide-react";
 import { apiClient } from "../util/apiClient.js";
 import {apiEndpoints} from "../util/apiEndpoints.js";
 import UploadBox from "../components/UploadBox.jsx";
@@ -83,11 +83,15 @@ const Upload = () => {
 
     return (
         <DashboardLayout activeMenu="Upload">
-            <div className="p-6">
+            <div className="mx-auto max-w-[1100px]">
                 {message && (
-                    <div className={`mb-6 p-4 rounded-lg flex items-center gap-3 ${messageType === 'error' ? 'bg-red-50 text-red-700': messageType === 'success' ? 'bg-green-50 text-green-700': 'bg-blue-50 text-blue-700'}`}>
-                        {messageType === 'error' && <AlertCircle size={20} />}
-                        {message}
+                    <div className={`mb-6 flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-sm font-medium ${
+                        messageType === 'error' ? 'border-rose-100 bg-rose-50 text-rose-700' :
+                            messageType === 'success' ? 'border-emerald-100 bg-emerald-50 text-emerald-700' :
+                                'border-violet-100 bg-violet-50 text-violet-700'
+                    }`}>
+                        {messageType === 'error' ? <AlertCircle size={19} /> : messageType === 'success' ? <CheckCircle2 size={19} /> : <Info size={19} />}
+                        <span>{message}</span>
                     </div>
                 )}
 

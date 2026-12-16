@@ -184,42 +184,50 @@ const MyFiles = () => {
 
     return (
         <DashboardLayout activeMenu="My Files">
-            <div className="p-6">
-                <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-2xl font-bold">My Files {files.length}</h2>
-                    <div className="flex items-center gap-3">
+            <div className="mx-auto max-w-[1440px]">
+                <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+                    <div>
+                        <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-violet-600">Your workspace</p>
+                        <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">My files<span className="ml-3 align-middle text-lg font-medium text-slate-400">{files.length}</span></h1>
+                        <p className="mt-2 text-sm text-slate-500">A calm, organized home for everything you keep in CloudShare.</p>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 sm:justify-end">
+                        <span className="mr-auto text-xs font-medium text-slate-400 sm:mr-2">VIEW AS</span>
+                        <div className="flex rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
                         <List
                             onClick={() => setViewMode("list")}
-                            size={24}
-                            className={`cursor-pointer transition-colors ${viewMode === 'list' ? 'text-blue-600': 'text-gray-400 hover:text-gray-600'}`} />
+                            size={38}
+                            aria-label="List view"
+                            className={`cursor-pointer rounded-xl p-2.5 transition-colors ${viewMode === 'list' ? 'bg-violet-600 text-white shadow-md shadow-violet-600/20': 'text-slate-400 hover:text-violet-700'}`} />
                         <Grid
-                            size={24}
                             onClick={() => setViewMode("grid")}
-                            className={`cursor-pointer transition-colors ${viewMode === 'grid' ? 'text-blue-600': 'text-gray-400 hover:text-gray-600'}`} />
+                            size={38}
+                            aria-label="Grid view"
+                            className={`cursor-pointer rounded-xl p-2.5 transition-colors ${viewMode === 'grid' ? 'bg-violet-600 text-white shadow-md shadow-violet-600/20': 'text-slate-400 hover:text-violet-700'}`} />
+                        </div>
                     </div>
                 </div>
 
                 {files.length === 0 ? (
-                    <div className="bg-white rounded-lg shadow p-12 flex flex-col items-center justify-center">
-                        <File
-                            size={60}
-                            className="text-purple-300 mb-4"
-                        />
-                        <h3 className="text-xl font-medium text-gray-700 mb-2">
-                            No files uploaded yet
+                    <div className="surface-card flex min-h-[420px] flex-col items-center justify-center px-6 py-14 text-center">
+                        <div className="ambient-orb mb-6 grid h-20 w-20 place-items-center rounded-[28px] bg-gradient-to-br from-violet-100 to-indigo-100 text-violet-600 shadow-inner">
+                            <File size={34} />
+                        </div>
+                        <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-violet-600">A fresh start</p>
+                        <h3 className="text-2xl font-bold tracking-tight text-slate-900">
+                            Your library is waiting
                         </h3>
-                        <p className="text-gray-500 text-center max-w-md mb-6">
-                            Start uploading files to see them listed here. you can upload
-                            documents, images, and other files to share and manage them securely.
+                        <p className="mb-7 mt-2 max-w-md text-sm leading-6 text-slate-500">
+                            Add your first file to bring your workspace to life. Your uploads will be ready to organize, download, and share securely.
                         </p>
                         <button
                             onClick={() => navigate('/upload')}
-                            className="px-4 py-2 bg-purple-500 text-white rounded-md hover:bg-purple-600 transition-colors">
-                            Go to Upload
+                            className="rounded-2xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition-all hover:-translate-y-0.5 hover:bg-violet-700">
+                            Upload your first file
                         </button>
                     </div>
                 ): viewMode === "grid" ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                         {files.map((file) => (
                             <FileCard
                                 key={file.id}
@@ -232,18 +240,19 @@ const MyFiles = () => {
                         ))}
                     </div>
                 ) : (
-                    <div className="overflow-x-auto bg-white rounded-lg shadow">
+                    <div className="surface-card overflow-hidden">
+                        <div className="overflow-x-auto">
                         <table className="min-w-full">
-                            <thead className="bg-gray-50 border-b border-gray-200">
+                            <thead className="border-b border-slate-100 bg-slate-50/70">
                             <tr>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Size</th>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Uploaded</th>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sharing</th>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                <th className="px-6 py-4 text-left text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Name</th>
+                                <th className="px-6 py-4 text-left text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Size</th>
+                                <th className="px-6 py-4 text-left text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Uploaded</th>
+                                <th className="px-6 py-4 text-left text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Sharing</th>
+                                <th className="px-6 py-4 text-left text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Actions</th>
                             </tr>
                             </thead>
-                            <tbody className="divide-y divide-gray-200">
+                            <tbody className="divide-y divide-slate-100">
                                 {files.map((file) => (
                                     <FileListRow
                                         key={file.id}
@@ -257,6 +266,7 @@ const MyFiles = () => {
                                 ))}
                             </tbody>
                         </table>
+                        </div>
                     </div>
                 )}
                 {/* Delete confiramtion dialog*/}

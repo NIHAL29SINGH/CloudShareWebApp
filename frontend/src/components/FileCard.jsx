@@ -41,15 +41,18 @@ const FileCard = ({file, onDelete, onTogglePublic, onDownload, onShareLink}) => 
         <div
             onMouseEnter={() => setShowActions(true)}
             onMouseLeave={() => setShowActions(false)}
-            className="relative group overflow-hidden rounded-xl bg-white shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100">
+            className="surface-card relative group overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
             {/* File preview area */}
-            <div className="h-32 bg-gradient-to-br from-purple-50 to-indigo-50 flex items-center justify-center p-4">
-                {getFileIcon(file)}
+            <div className="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-[#f3f0ff] via-[#f7f6ff] to-[#e9eaff] p-4">
+                <div className="ambient-orb absolute h-24 w-24 rounded-full bg-white/70 blur-2xl" />
+                <div className="relative grid h-16 w-16 place-items-center rounded-[22px] border border-white/80 bg-white/75 shadow-xl shadow-violet-900/5">
+                    {getFileIcon(file)}
+                </div>
             </div>
 
             {/* Public/private badgge*/}
             <div className="absolute top-2 right-2">
-                <div className={`rounded-full p-1.5 ${file.isPublic ? 'bg-green-100': 'bg-gray-100'}`} title={file.isPublic ? "Public": "Private"}>
+                <div className={`rounded-full border border-white/70 p-2 shadow-sm backdrop-blur ${file.isPublic ? 'bg-emerald-50/90': 'bg-white/90'}`} title={file.isPublic ? "Public": "Private"}>
                     {file.isPublic ? (
                         <Globe size={14} className="text-green-600" />
                     ): (
@@ -59,13 +62,13 @@ const FileCard = ({file, onDelete, onTogglePublic, onDownload, onShareLink}) => 
             </div>
 
             {/* File info */}
-            <div className="p-4">
+            <div className="p-5">
                 <div className="flex justify-between items-start">
                     <div className="overflow-hidden">
-                        <h3 title={file.name} className="font-medium text-gray-900 truncate">
+                        <h3 title={file.name} className="truncate text-sm font-semibold text-slate-900">
                             {file.name}
                         </h3>
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="mt-1.5 text-xs text-slate-400">
                             {formatFileSize(file.size)} . {formatDate(file.uploadedAt)}
                         </p>
                     </div>
@@ -73,19 +76,19 @@ const FileCard = ({file, onDelete, onTogglePublic, onDownload, onShareLink}) => 
             </div>
 
             {/* action button */}
-            <div className={`absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent flex items-end justify-center p-4 transition-opacity duration-300 ${showActions ? 'opacity-100': 'opacity-0'}`}>
-                <div className="flex gap-3 w-full justify-center">
+            <div className={`absolute inset-0 flex items-end justify-center bg-gradient-to-t from-[#17142e]/85 via-[#17142e]/30 to-transparent p-4 transition-opacity duration-300 ${showActions ? 'opacity-100': 'pointer-events-none opacity-0'}`}>
+                <div className="flex w-full justify-center gap-2">
                     {file.isPublic && (
                         <button
                             onClick={() => onShareLink(file.id)}
                             title="Share Link"
-                            className="p-2 cursor-pointer bg-white/90 rounded-full hover:bg-white transition-colors text-purple-500 hover:text-purple-600">
+                            className="cursor-pointer rounded-xl bg-white/90 p-2.5 text-violet-600 transition-colors hover:bg-white">
                             <Copy size={18} />
                         </button>
                     )}
 
                     {file.isPublic && (
-                        <a href={`/file/${file.id}`} title="View File" target="_blank" rel="noreferrer" className="p-2 bg-white/90 rounded-full hover:bg-white transition-colors text-gray-700 hover:text-gray-900">
+                        <a href={`/file/${file.id}`} title="View File" target="_blank" rel="noreferrer" className="rounded-xl bg-white/90 p-2.5 text-slate-700 transition-colors hover:bg-white">
                             <Eye size={18} />
                         </a>
                     )}
@@ -93,21 +96,21 @@ const FileCard = ({file, onDelete, onTogglePublic, onDownload, onShareLink}) => 
                     <button
                         onClick={() => onDownload(file)}
                         title="Download"
-                        className="p-2 bg-white/90 rounded-full hover:bg-white cursor-pointer transition-colors text-green-600 hover:text-green-700">
+                        className="cursor-pointer rounded-xl bg-white/90 p-2.5 text-emerald-600 transition-colors hover:bg-white">
                         <Download size={18} />
                     </button>
 
                     <button
                         onClick={() => onTogglePublic(file)}
                         title={file.isPublic ? "Make Private": "Make Public"}
-                        className="p-2 bg-white/90 rounded-full hover:bg-white cursor-pointer transition-colors text-amber-600 hover:text-amber-700">
+                        className="cursor-pointer rounded-xl bg-white/90 p-2.5 text-amber-600 transition-colors hover:bg-white">
                         {file.isPublic ? <Lock size={18}/>: <Globe size={18} />}
                     </button>
 
                     <button
                         onClick={() => onDelete(file.id)}
                         title="Delete"
-                        className="p-2 bg-white/90 rounded-full hover:bg-white cursor-pointer transition-colors text-red-600 hover:text-red-700">
+                        className="cursor-pointer rounded-xl bg-white/90 p-2.5 text-rose-600 transition-colors hover:bg-white">
                         <Trash2 size={18} />
                     </button>
                 </div>
