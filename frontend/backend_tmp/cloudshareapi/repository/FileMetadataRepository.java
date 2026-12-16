@@ -1,6 +1,6 @@
-package in.bushansirgur.cloudshareapi.repository;
+package in.nihalsingh.cloudshareapi.repository;
 
-import in.bushansirgur.cloudshareapi.document.FileMetadataDocument;
+import in.nihalsingh.cloudshareapi.document.FileMetadataDocument;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;

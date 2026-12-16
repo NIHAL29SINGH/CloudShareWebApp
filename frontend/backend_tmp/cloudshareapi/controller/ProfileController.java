@@ -1,7 +1,7 @@
-package in.bushansirgur.cloudshareapi.controller;
+package in.nihalsingh.cloudshareapi.controller;
 
-import in.bushansirgur.cloudshareapi.dto.ProfileDTO;
-import in.bushansirgur.cloudshareapi.service.ProfileService;
+import in.nihalsingh.cloudshareapi.dto.ProfileDTO;
+import in.nihalsingh.cloudshareapi.service.ProfileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

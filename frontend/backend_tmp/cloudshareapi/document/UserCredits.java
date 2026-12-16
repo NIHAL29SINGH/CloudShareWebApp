@@ -1,4 +1,4 @@
-package in.bushansirgur.cloudshareapi.document;
+package in.nihalsingh.cloudshareapi.document;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

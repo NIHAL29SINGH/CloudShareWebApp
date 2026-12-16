@@ -1,8 +1,8 @@
-package in.bushansirgur.cloudshareapi.controller;
+package in.nihalsingh.cloudshareapi.controller;
 
-import in.bushansirgur.cloudshareapi.dto.PaymentDTO;
-import in.bushansirgur.cloudshareapi.dto.PaymentVerificationDTO;
-import in.bushansirgur.cloudshareapi.service.PaymentService;
+import in.nihalsingh.cloudshareapi.dto.PaymentDTO;
+import in.nihalsingh.cloudshareapi.dto.PaymentVerificationDTO;
+import in.nihalsingh.cloudshareapi.service.PaymentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

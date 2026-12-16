@@ -1,4 +1,4 @@
-package in.bushansirgur.cloudshareapi.dto;
+package in.nihalsingh.cloudshareapi.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

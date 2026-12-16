@@ -1,8 +1,8 @@
-package in.bushansirgur.cloudshareapi.service;
+package in.nihalsingh.cloudshareapi.service;
 
-import in.bushansirgur.cloudshareapi.document.ProfileDocument;
-import in.bushansirgur.cloudshareapi.dto.ProfileDTO;
-import in.bushansirgur.cloudshareapi.repository.ProfileRepository;
+import in.nihalsingh.cloudshareapi.document.ProfileDocument;
+import in.nihalsingh.cloudshareapi.dto.ProfileDTO;
+import in.nihalsingh.cloudshareapi.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
