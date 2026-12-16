@@ -16,10 +16,11 @@ import {Toaster} from "react-hot-toast";
 import {UserCreditsProvider} from "./context/UserCreditsContext.jsx";
 import PublicFileView from "./pages/PublicFileView.jsx";
 import {setGetToken} from "./util/apiClient";
+import useTheme from "./hooks/useTheme.js";
 
 const App = () => {
-
     const {getToken} = useAuth();
+    const {theme} = useTheme();
 
     useEffect(() => {
         setGetToken(getToken);
@@ -28,7 +29,7 @@ const App = () => {
     return (
         <UserCreditsProvider>
             <BrowserRouter>
-                <Toaster />
+                <Toaster theme={theme} />
 
                 <Routes>
 
