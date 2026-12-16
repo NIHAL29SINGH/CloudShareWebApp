@@ -5,6 +5,7 @@ import {SignedIn, UserButton} from "@clerk/clerk-react";
 import SideMenu from "./SideMenu.jsx";
 import CreditsDisplay from "./CreditsDisplay.jsx";
 import {UserCreditsContext} from "../context/UserCreditsContext.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 const Navbar = ({activeMenu}) => {
     const [openSideMenu, setOpenSideMenu] = useState(false);
@@ -42,6 +43,7 @@ const Navbar = ({activeMenu}) => {
             {/* Right side - credits and user button*/}
             <SignedIn>
                 <div className="flex items-center gap-3 sm:gap-5">
+                    <ThemeToggle />
                     <Link to="/subscriptions">
                         <CreditsDisplay credits={credits} />
                     </Link>

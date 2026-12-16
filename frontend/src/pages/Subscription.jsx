@@ -232,9 +232,9 @@ const Subscription = () => {
                     {plans.map((plan) => (
                         <div
                             key={plan.id}
-                            className={`interactive-card relative overflow-hidden rounded-[26px] border p-6 sm:p-8 ${
+                            className={`plan-card interactive-card relative overflow-hidden rounded-[26px] border p-6 sm:p-8 ${
                                 plan.recommended
-                                    ? 'border-violet-200 bg-gradient-to-br from-white via-violet-50/70 to-indigo-50/80 shadow-lg shadow-violet-900/5'
+                                    ? 'is-recommended border-violet-200 bg-gradient-to-br from-white via-violet-50/70 to-indigo-50/80 shadow-lg shadow-violet-900/5'
                                     : 'surface-card'
                             }`}
                         >

@@ -1,4 +1,5 @@
 import {assets} from "../../assets/assets.js";
+import ThemeToggle from "../ThemeToggle.jsx";
 
 const HeroSection = ({openSignIn, openSignUp}) => {
     return (
@@ -6,6 +7,10 @@ const HeroSection = ({openSignIn, openSignUp}) => {
             <div className="pointer-events-none absolute -right-40 top-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-violet-300/25 blur-3xl" />
             <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-[28rem] w-[28rem] rounded-full bg-sky-200/20 blur-3xl" />
             <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <header className="flex items-center justify-between pt-5">
+                    <span className="text-lg font-bold tracking-tight text-slate-900">Cloud<span className="text-violet-700">Share</span></span>
+                    <ThemeToggle />
+                </header>
                 <div className="grid items-center gap-12 pb-16 pt-16 sm:pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pb-24 lg:pt-28">
                     <div className="text-center lg:text-left">
                         <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-200/80 bg-white/75 px-4 py-2 text-xs font-bold tracking-wide text-violet-800 shadow-sm shadow-violet-900/5">
