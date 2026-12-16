@@ -8,6 +8,13 @@ import {
 } from "lucide-react";
 
 const FileListRow = ({ file, onDownload, onDelete, onTogglePublic, onShareLink, getFileIcon }) => {
+    const formatFileSize = (bytes = 0) => {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+        if (bytes < 1073741824) return `${(bytes / 1048576).toFixed(1)} MB`;
+        return `${(bytes / 1073741824).toFixed(2)} GB`;
+    };
+
     return (
         <tr key={file.id} className="file-row">
             <td className="whitespace-nowrap px-6 py-4 text-sm font-semibold text-slate-800">
@@ -17,7 +24,7 @@ const FileListRow = ({ file, onDownload, onDelete, onTogglePublic, onShareLink, 
                 </div>
             </td>
             <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-500">
-                {(file.size / 1024).toFixed(1)} KB
+                {formatFileSize(file.size)}
             </td>
             <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-500">
                 {new Date(file.uploadedAt).toLocaleDateString()}
@@ -25,7 +32,9 @@ const FileListRow = ({ file, onDownload, onDelete, onTogglePublic, onShareLink, 
             <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
                 <div className="flex items-center gap-4">
                     <button
+                        type="button"
                         onClick={() => onTogglePublic(file)}
+                        aria-label={file.isPublic ? `Make ${file.name} private` : `Share ${file.name} publicly`}
                         className="group flex cursor-pointer items-center gap-2">
                         {file.isPublic ? (
                             <>
@@ -41,7 +50,9 @@ const FileListRow = ({ file, onDownload, onDelete, onTogglePublic, onShareLink, 
                     </button>
                     {file.isPublic && (
                         <button
+                            type="button"
                             onClick={() => onShareLink(file.id)}
+                            aria-label={`Copy share link for ${file.name}`}
                             className="group flex cursor-pointer items-center gap-2 text-violet-600">
                             <Copy size={16} />
                             <span className="group-hover:underline">Share link</span>
@@ -53,7 +64,9 @@ const FileListRow = ({ file, onDownload, onDelete, onTogglePublic, onShareLink, 
                 <div className="grid grid-cols-3 gap-4">
                     <div className="flex justify-center">
                         <button
+                            type="button"
                             onClick={() => onDownload(file)}
+                            aria-label={`Download ${file.name}`}
                             title="Download"
                             className="text-slate-400 transition-colors hover:text-violet-700">
                             <Download size={18} />
@@ -61,7 +74,9 @@ const FileListRow = ({ file, onDownload, onDelete, onTogglePublic, onShareLink, 
                     </div>
                     <div className="flex justify-center">
                         <button
+                            type="button"
                             onClick={() => onDelete(file.id)}
+                            aria-label={`Delete ${file.name}`}
                             title="Delete"
                             className="text-slate-400 transition-colors hover:text-rose-600">
                             <Trash2 size={18} />
@@ -71,6 +86,7 @@ const FileListRow = ({ file, onDownload, onDelete, onTogglePublic, onShareLink, 
                         {file.isPublic ? (
                             <a
                                 href={`/file/${file.id}`}
+                                aria-label={`View ${file.name}`}
                                 title="View File"
                                 target="_blank"
                                 rel="noreferrer"

@@ -1,9 +1,6 @@
-import {useState} from "react";
 import {Copy, Download, Eye, FileIcon, FileText, Globe, Image, Lock, Music, Trash2, Video} from "lucide-react";
 
 const FileCard = ({file, onDelete, onTogglePublic, onDownload, onShareLink}) => {
-    const [showActions, setShowActions] = useState(false);
-
     const getFileIcon = (file) => {
         const extenstion = file.name.split('.').pop().toLowerCase();
 
@@ -39,9 +36,7 @@ const FileCard = ({file, onDelete, onTogglePublic, onDownload, onShareLink}) => 
 
     return (
         <div
-            onMouseEnter={() => setShowActions(true)}
-            onMouseLeave={() => setShowActions(false)}
-            className="surface-card relative group overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            className="surface-card group relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
             {/* File preview area */}
             <div className="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-[#f3f0ff] via-[#f7f6ff] to-[#e9eaff] p-4">
                 <div className="ambient-orb absolute h-24 w-24 rounded-full bg-white/70 blur-2xl" />
@@ -76,11 +71,13 @@ const FileCard = ({file, onDelete, onTogglePublic, onDownload, onShareLink}) => 
             </div>
 
             {/* action button */}
-            <div className={`absolute inset-0 flex items-end justify-center bg-gradient-to-t from-[#17142e]/85 via-[#17142e]/30 to-transparent p-4 transition-opacity duration-300 ${showActions ? 'opacity-100': 'pointer-events-none opacity-0'}`}>
+            <div className="pointer-events-auto absolute inset-0 flex items-end justify-center bg-gradient-to-t from-[#17142e]/85 via-[#17142e]/30 to-transparent p-4 opacity-100 transition-opacity duration-300 md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100">
                 <div className="flex w-full justify-center gap-2">
                     {file.isPublic && (
                         <button
+                            type="button"
                             onClick={() => onShareLink(file.id)}
+                            aria-label={`Copy share link for ${file.name}`}
                             title="Share Link"
                             className="cursor-pointer rounded-xl bg-white/90 p-2.5 text-violet-600 transition-colors hover:bg-white">
                             <Copy size={18} />
@@ -94,21 +91,27 @@ const FileCard = ({file, onDelete, onTogglePublic, onDownload, onShareLink}) => 
                     )}
 
                     <button
+                        type="button"
                         onClick={() => onDownload(file)}
+                        aria-label={`Download ${file.name}`}
                         title="Download"
                         className="cursor-pointer rounded-xl bg-white/90 p-2.5 text-emerald-600 transition-colors hover:bg-white">
                         <Download size={18} />
                     </button>
 
                     <button
+                        type="button"
                         onClick={() => onTogglePublic(file)}
+                        aria-label={file.isPublic ? `Make ${file.name} private` : `Share ${file.name} publicly`}
                         title={file.isPublic ? "Make Private": "Make Public"}
                         className="cursor-pointer rounded-xl bg-white/90 p-2.5 text-amber-600 transition-colors hover:bg-white">
                         {file.isPublic ? <Lock size={18}/>: <Globe size={18} />}
                     </button>
 
                     <button
+                        type="button"
                         onClick={() => onDelete(file.id)}
+                        aria-label={`Delete ${file.name}`}
                         title="Delete"
                         className="cursor-pointer rounded-xl bg-white/90 p-2.5 text-rose-600 transition-colors hover:bg-white">
                         <Trash2 size={18} />

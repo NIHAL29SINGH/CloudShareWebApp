@@ -6,11 +6,37 @@
 }
 
 @layer base {
+    :root {
+        color-scheme: light;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
     body {
-        background-color: #f7f7fb;
-        color: #24233a;
+        background-color: #f7f8fc;
+        color: #1d1b32;
         min-height: 100vh;
         overflow-x: hidden;
+    }
+
+    button, a, input, select {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+        outline: 3px solid rgba(124, 107, 242, 0.45);
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        color: #fff;
+        background: #6657e8;
     }
 }
 
@@ -48,8 +74,8 @@
 
 .dashboard-shell {
     background:
-        radial-gradient(ellipse at 82% 0%, rgba(201, 193, 255, 0.18), transparent 34rem),
-        #f7f7fb;
+        radial-gradient(ellipse at 82% 0%, rgba(201, 193, 255, 0.22), transparent 34rem),
+        linear-gradient(135deg, #f8f9fd 0%, #f5f6fb 55%, #f8f7ff 100%);
     min-height: calc(100vh - 72px);
 }
 
@@ -63,6 +89,24 @@
     border-radius: 1.5rem;
     box-shadow: 0 16px 44px rgba(34, 30, 78, 0.055);
     backdrop-filter: blur(16px);
+}
+
+.interactive-card {
+    transition: transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.interactive-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(167, 154, 255, 0.55);
+    box-shadow: 0 22px 56px rgba(34, 30, 78, 0.1);
+}
+
+.soft-button {
+    transition: transform 180ms ease, color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.soft-button:active {
+    transform: scale(0.98);
 }
 
 .upload-dropzone {
@@ -101,6 +145,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;

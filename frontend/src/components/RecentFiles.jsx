@@ -1,4 +1,5 @@
-import { FileIcon, FileText, Music, Video, Image, Globe, Lock } from 'lucide-react';
+import { FileIcon, FileText, Music, Video, Image, Globe, Lock, ArrowUpRight } from 'lucide-react';
+import {Link} from "react-router-dom";
 
 const RecentFiles = ({ files }) => {
     // Determine file type icon based on file extension
@@ -44,51 +45,54 @@ const RecentFiles = ({ files }) => {
 
     return (
         <div className="w-full">
-            <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-medium">Recent Files ({files.length})</h2>
+            <div className="mb-4 flex items-end justify-between gap-3">
+                <div>
+                    <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-600">Your latest</p>
+                    <h2 className="text-xl font-bold tracking-tight text-slate-900">Recent files <span className="ml-1 text-sm font-medium text-slate-400">{files.length}</span></h2>
+                </div>
+                <Link to="/my-files" className="soft-button inline-flex items-center gap-1 rounded-xl px-2 py-2 text-xs font-bold text-violet-700 hover:bg-violet-50">
+                    View all <ArrowUpRight size={15} />
+                </Link>
             </div>
 
-            <div className="bg-white rounded-lg shadow overflow-hidden">
+            <div className="surface-card overflow-hidden">
+                <div className="overflow-x-auto">
                 <table className="min-w-full">
-                    <thead className="bg-gray-50 text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <thead className="border-b border-slate-100 bg-slate-50/80 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">
                     <tr>
-                        <th className="px-4 py-3 text-left">Name</th>
-                        <th className="px-4 py-3 text-left">Size</th>
-                        <th className="px-4 py-3 text-left">Uploaded by</th>
-                        <th className="px-4 py-3 text-left">Modified</th>
-                        <th className="px-4 py-3 text-left">Sharing</th>
+                        <th className="px-4 py-3.5 text-left">Name</th>
+                        <th className="px-4 py-3.5 text-left">Size</th>
+                        <th className="px-4 py-3.5 text-left">Uploaded</th>
+                        <th className="px-4 py-3.5 text-left">Sharing</th>
                     </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-200">
+                    <tbody className="divide-y divide-slate-100">
                     {files.map((file) => (
-                        <tr key={file.id} className="hover:bg-gray-50">
+                        <tr key={file.id} className="file-row">
                             <td className="px-4 py-3 whitespace-nowrap">
-                                <div className="flex items-center gap-2">
-                                    {getFileIcon(file.name)}
-                                    <span className="text-sm font-medium text-gray-800 truncate max-w-[180px]" title={file.name}>
+                                <div className="flex items-center gap-3">
+                                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet-50">{getFileIcon(file.name)}</span>
+                                    <span className="max-w-[180px] truncate text-sm font-semibold text-slate-800" title={file.name}>
                                             {file.name}
                                         </span>
                                 </div>
                             </td>
-                            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-500">
+                            <td className="px-4 py-3 whitespace-nowrap text-xs font-medium text-slate-500">
                                 {formatFileSize(file.size)}
                             </td>
-                            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-500">
-                                {file.uploadedBy || 'You'}
-                            </td>
-                            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-500">
+                            <td className="px-4 py-3 whitespace-nowrap text-xs font-medium text-slate-500">
                                 {formatDate(file.uploadedAt)}
                             </td>
                             <td className="px-4 py-3 whitespace-nowrap">
                                 <div className="flex items-center">
                                     {file.isPublic ? (
-                                        <div className="flex items-center text-xs text-green-600">
-                                            <Globe size={14} className="mr-1" />
+                                        <div className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                                            <Globe size={13} />
                                             <span>Public</span>
                                         </div>
                                     ) : (
-                                        <div className="flex items-center text-xs text-gray-500">
-                                            <Lock size={14} className="mr-1" />
+                                        <div className="flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+                                            <Lock size={13} />
                                             <span>Private</span>
                                         </div>
                                     )}
@@ -99,11 +103,11 @@ const RecentFiles = ({ files }) => {
 
                     {files.length === 0 && (
                         <tr>
-                            <td colSpan={5} className="px-4 py-12 text-center">
+                            <td colSpan={4} className="px-4 py-12 text-center">
                                 <div className="flex flex-col items-center justify-center gap-3">
-                                    <FileText size={40} className="text-purple-300" />
-                                    <p className="text-gray-500 font-medium">No files uploaded yet.</p>
-                                    <p className="text-gray-400 text-sm max-w-md">
+                                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-violet-50"><FileText size={26} className="text-violet-400" /></span>
+                                    <p className="font-semibold text-slate-700">Your recent files will show up here.</p>
+                                    <p className="max-w-md text-sm text-slate-400">
                                         Upload your first file using the upload panel to get started with CloudShare.
                                     </p>
                                 </div>
@@ -112,6 +116,7 @@ const RecentFiles = ({ files }) => {
                     )}
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     );
