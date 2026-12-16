@@ -2,43 +2,52 @@ import {assets} from "../../assets/assets.js";
 
 const HeroSection = ({openSignIn, openSignUp}) => {
     return (
-        <div className="landing-page-content relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-50 to-indigo-50 opacity-80 z-0 pointer-events-none"></div>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-32 lg:pb-28">
-                    <div className="text-center">
-                        <h1 className="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
-                            <span className="block">Share Files Securely with</span>
-                            <span className="block text-purple-500">CloudShare</span>
+        <div className="landing-page-content relative isolate overflow-hidden bg-gradient-to-br from-[#faf9ff] via-[#f5f3ff] to-[#f8fbff]">
+            <div className="pointer-events-none absolute -right-40 top-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-violet-300/25 blur-3xl" />
+            <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-[28rem] w-[28rem] rounded-full bg-sky-200/20 blur-3xl" />
+            <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="grid items-center gap-12 pb-16 pt-16 sm:pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pb-24 lg:pt-28">
+                    <div className="text-center lg:text-left">
+                        <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-200/80 bg-white/75 px-4 py-2 text-xs font-bold tracking-wide text-violet-800 shadow-sm shadow-violet-900/5">
+                            <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.12)]" />
+                            YOUR FILES, YOUR SPACE
+                        </span>
+                        <h1 className="text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl md:text-6xl">
+                            Your files. <br className="hidden sm:block" />
+                            <span className="bg-gradient-to-r from-violet-700 via-indigo-600 to-sky-600 bg-clip-text text-transparent">Everywhere.</span>
                         </h1>
-                        <p className="mt-3 max-w-md mx-auto text-base text-gray-500 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
-                            Upload, manage, and share your files securely. Accessible anywhere, anytime.
+                        <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg lg:mx-0">
+                            A calmer place to store, organize, and share the files that matter. Secure cloud storage, made refreshingly simple.
                         </p>
-                        <div className="mt-10 max-w-sm mx-auto sm:max-w-none sm:flex sm:justify-center">
-                            <div className="space-y-4 sm:space-y-0 sm:mx-auto sm:inline-grid sm:grid-cols-2 sm:gap-5">
+                        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
                                 <button
                                     onClick={() => openSignUp()}
-                                    className="flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-purple-500 hover:bg-purple-600 md:py-4 md:text-lg md:px-10 transition-all duration-200 shadow-lg hover:shadow-xl">Get Started</button>
+                                    className="soft-button inline-flex items-center justify-center rounded-2xl bg-violet-600 px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-violet-600/20 hover:-translate-y-0.5 hover:bg-violet-700 sm:text-base">Get started free <span className="ml-2">→</span></button>
                                 <button
                                     onClick={() => openSignIn()}
-                                    className="flex items-center justify-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 md:py-4 md:text-lg md:px-10 transition-all duration-200 shadow-md hover:shadow-lg">Sign In</button>
-                            </div>
+                                    className="soft-button inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white/85 px-7 py-3.5 text-sm font-bold text-slate-700 shadow-sm hover:-translate-y-0.5 hover:border-violet-200 hover:bg-white sm:text-base">Sign in</button>
+                        </div>
+                        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500 lg:justify-start">
+                            <span>✓ Private by default</span><span>✓ Simple sharing</span><span>✓ No setup needed</span>
+                        </div>
+                    </div>
+
+                    <div className="relative mx-auto w-full max-w-2xl">
+                        <div className="absolute -inset-5 rounded-[34px] bg-gradient-to-br from-violet-300/30 to-sky-200/30 blur-2xl" />
+                        <div className="relative overflow-hidden rounded-[26px] border border-white/80 bg-white p-2 shadow-2xl shadow-indigo-950/10 transition-transform duration-500 hover:-translate-y-1">
+                            <img src={assets.dashboard} alt="CloudShare dashboard preview" className="aspect-[1.55] h-full w-full rounded-[20px] object-cover object-top" />
+                        </div>
+                        <div className="surface-card absolute -bottom-5 left-2 flex items-center gap-3 px-4 py-3 sm:-left-5">
+                            <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-600">✓</span>
+                            <div><p className="text-xs font-bold text-slate-800">All in one place</p><p className="mt-0.5 text-[10px] text-slate-500">Your cloud, at a glance</p></div>
+                        </div>
+                        <div className="surface-card absolute -right-1 top-5 flex items-center gap-2 px-3 py-2 sm:-right-4">
+                            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                            <span className="text-[10px] font-bold text-slate-700">Protected & private</span>
                         </div>
                     </div>
                 </div>
 
-                <div className="relative">
-                    <div className="aspect-w-16 rounded-lg shadow-xl overflow-hidden">
-                        <img src={assets.dashboard} alt="cloudshare dashboard" className="w-full h-full object-cover" />
-                    </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-black opacity-10 rounded-lg"></div>
-                </div>
-
-                <div className="mt-8 text-center">
-                    <p className="mt-4 text-base text-gray-500">
-                        All your files are encrypted and stored securely with enterprise-grade security protocols.
-                    </p>
-                </div>
             </div>
         </div>
     )

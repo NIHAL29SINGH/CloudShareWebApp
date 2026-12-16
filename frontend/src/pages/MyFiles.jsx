@@ -1,5 +1,5 @@
 import DashboardLayout from "../layout/DashboardLayout.jsx";
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import { File, FileIcon, FileText, Grid, Image, List, Music, Video } from "lucide-react";
 import {useAuth} from "@clerk/clerk-react";
 import { apiClient } from "../util/apiClient.js";
@@ -27,10 +27,9 @@ const MyFiles = () => {
     });
 
     //fetching the files for a logged in user
-    const fetchFiles = async () => {
+    const fetchFiles = useCallback(async () => {
         try {
             const token = await getToken();
-            console.log(token);
             const response = await apiClient.get(apiEndpoints.FETCH_FILES, {headers: {Authorization: `Bearer ${token}`}});
             if (response.status === 200) {
                 const fileList = Array.isArray(response.data)
@@ -44,7 +43,7 @@ const MyFiles = () => {
             console.error('Error fetching the files from server: ', error);
             toast.error('Error fetching the files from server: ', error.message);
         }
-    }
+    }, [getToken]);
 
     //Toggles the public/private status of a file
    const togglePublic = async (fileToUpdate) => {
@@ -158,7 +157,7 @@ const MyFiles = () => {
 
     useEffect(() => {
         fetchFiles();
-    }, [getToken]);
+    }, [fetchFiles]);
 
     const getFileIcon = (file) => {
         const extenstion = file.name.split('.').pop().toLowerCase();
@@ -193,17 +192,23 @@ const MyFiles = () => {
                     </div>
                     <div className="flex items-center justify-between gap-3 sm:justify-end">
                         <span className="mr-auto text-xs font-medium text-slate-400 sm:mr-2">VIEW AS</span>
-                        <div className="flex rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
-                        <List
+                        <div className="flex rounded-2xl border border-slate-200 bg-white p-1 shadow-sm" role="group" aria-label="File view options">
+                        <button
+                            type="button"
                             onClick={() => setViewMode("list")}
-                            size={38}
                             aria-label="List view"
-                            className={`cursor-pointer rounded-xl p-2.5 transition-colors ${viewMode === 'list' ? 'bg-violet-600 text-white shadow-md shadow-violet-600/20': 'text-slate-400 hover:text-violet-700'}`} />
-                        <Grid
+                            aria-pressed={viewMode === "list"}
+                            className={`soft-button rounded-xl p-2.5 ${viewMode === 'list' ? 'bg-violet-600 text-white shadow-md shadow-violet-600/20': 'text-slate-400 hover:bg-violet-50 hover:text-violet-700'}`}>
+                            <List size={18} />
+                        </button>
+                        <button
+                            type="button"
                             onClick={() => setViewMode("grid")}
-                            size={38}
                             aria-label="Grid view"
-                            className={`cursor-pointer rounded-xl p-2.5 transition-colors ${viewMode === 'grid' ? 'bg-violet-600 text-white shadow-md shadow-violet-600/20': 'text-slate-400 hover:text-violet-700'}`} />
+                            aria-pressed={viewMode === "grid"}
+                            className={`soft-button rounded-xl p-2.5 ${viewMode === 'grid' ? 'bg-violet-600 text-white shadow-md shadow-violet-600/20': 'text-slate-400 hover:bg-violet-50 hover:text-violet-700'}`}>
+                            <Grid size={18} />
+                        </button>
                         </div>
                     </div>
                 </div>

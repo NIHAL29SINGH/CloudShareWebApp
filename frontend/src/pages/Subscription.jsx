@@ -4,7 +4,7 @@ import {useAuth, useUser} from "@clerk/clerk-react";
 import {UserCreditsContext} from "../context/UserCreditsContext.jsx";
 import { apiClient } from "../util/apiClient.js";
 import {apiEndpoints} from "../util/apiEndpoints.js";
-import {AlertCircle, Check, CreditCard, Loader2} from "lucide-react";
+import {AlertCircle, Check, CreditCard, Loader2, Sparkles, Zap} from "lucide-react";
 
 const Subscription = () => {
     const [processingPayment, setProcessingPayment] = useState(false);
@@ -97,7 +97,7 @@ const Subscription = () => {
         };
 
         fetchUserCredits();
-    }, [getToken]);
+    }, [getToken, setCredits]);
 
     const handlePurchase = async (plan) => {
         if (!razorpayLoaded) {
@@ -190,12 +190,15 @@ const Subscription = () => {
 
     return (
         <DashboardLayout activeMenu="Subscription">
-            <div className="p-6">
-                <h1 className="text-2xl font-bold mb-2">Subscription Plans</h1>
-                <p className="text-gray-600 mb-6">Choose a plan that works for you</p>
+            <div className="mx-auto max-w-[1180px] space-y-8">
+                <div className="max-w-2xl">
+                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-violet-600">More room to grow</p>
+                    <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Plans for your next big idea</h1>
+                    <p className="mt-3 text-sm leading-6 text-slate-500 sm:text-base">Choose a credit pack that fits the way you work. Your files stay yours, always.</p>
+                </div>
 
                 {message && (
-                    <div className={`mb-6 p-4 rounded-lg flex items-center gap-3 ${
+                    <div role="status" className={`flex items-center gap-3 rounded-2xl border p-4 ${
                         messageType === 'error' ? 'bg-red-50 text-red-700' :
                             messageType === 'success' ? 'bg-green-50 text-green-700' :
                                 'bg-blue-50 text-blue-700'
@@ -205,43 +208,57 @@ const Subscription = () => {
                     </div>
                 )}
 
-                <div className="flex flex-col md:flex-row gap-6 mb-8">
-                    <div className="bg-blue-50 p-6 rounded-lg">
-                        <div className="flex items-center gap-2 mb-4">
-                            <CreditCard className="text-purple-500" />
-                            <h2 className="text-lg font-medium">Current Credits: <span className="font-bold text-purple-500">{credits}</span></h2>
+                <section className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#211d4d] via-[#34296e] to-[#5846b3] p-6 text-white shadow-xl shadow-indigo-950/10 sm:flex sm:items-center sm:justify-between sm:p-8">
+                    <div className="pointer-events-none absolute -right-10 -top-20 -z-10 h-64 w-64 rounded-full bg-violet-300/20 blur-3xl" />
+                    <div className="flex items-start gap-4">
+                        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-white/10 bg-white/10"><CreditCard size={22} /></span>
+                        <div>
+                            <p className="text-sm font-semibold text-violet-100">Your available balance</p>
+                            <p className="mt-1 text-3xl font-bold tracking-tight">{credits} <span className="text-base font-medium text-indigo-100/70">credits</span></p>
+                            <p className="mt-2 text-sm text-indigo-100/70">Each credit lets you upload one file.</p>
                         </div>
-                        <p className="text-sm text-gray-600 mt-2">
-                            You can upload {credits} more files with your current credits.
-                        </p>
                     </div>
-                </div>
+                    <div className="mt-5 flex items-center gap-2 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-xs font-medium text-indigo-50 sm:mt-0">
+                        <Zap size={16} className="text-amber-300" /> Credits never expire
+                    </div>
+                </section>
 
-                <div className="grid md:grid-cols-2 gap-6">
+                <section>
+                    <div className="mb-5">
+                        <h2 className="text-xl font-bold tracking-tight text-slate-900">Pick your credit pack</h2>
+                        <p className="mt-1 text-sm text-slate-500">Secure checkout powered by Razorpay.</p>
+                    </div>
+                    <div className="grid gap-5 lg:grid-cols-2">
                     {plans.map((plan) => (
                         <div
                             key={plan.id}
-                            className={`border rounded-xl p-6 ${
+                            className={`interactive-card relative overflow-hidden rounded-[26px] border p-6 sm:p-8 ${
                                 plan.recommended
-                                    ? 'border-purple-200 bg-purple-50 shadow-md'
-                                    : 'border-gray-200 bg-white'
+                                    ? 'border-violet-200 bg-gradient-to-br from-white via-violet-50/70 to-indigo-50/80 shadow-lg shadow-violet-900/5'
+                                    : 'surface-card'
                             }`}
                         >
                             {plan.recommended && (
-                                <div className="inline-block bg-purple-500 text-white text-xs font-semibold px-3 py-1 rounded-full mb-4">
-                                    RECOMMENDED
-                                </div>
+                                <span className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-violet-600 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-lg shadow-violet-600/20">
+                                    <Sparkles size={12} /> Best value
+                                </span>
                             )}
-                            <h3 className="text-xl font-bold">{plan.name}</h3>
-                            <div className="mt-2 mb-4">
-                                <span className="text-3xl font-bold">Rs.{plan.price}</span>
-                                <span className="text-gray-500"> for {plan.credits} credits</span>
+                            <div className={`mb-5 grid h-12 w-12 place-items-center rounded-2xl ${plan.recommended ? 'bg-violet-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                                <CreditCard size={21} />
+                            </div>
+                            <div className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
+                                {plan.recommended ? "For power users" : "Great to get started"}
+                            </div>
+                            <h3 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{plan.name}</h3>
+                            <div className="mb-6 mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                                <span className="text-4xl font-bold tracking-tight text-slate-950">Rs.{plan.price.toLocaleString("en-IN")}</span>
+                                <span className="text-sm text-slate-500">one-time · {plan.credits.toLocaleString("en-IN")} credits</span>
                             </div>
 
-                            <ul className="space-y-3 mb-6">
-                                {plan.features.map((feature, index) => (
-                                    <li key={index} className="flex items-start">
-                                        <Check size={18} className="text-green-500 mr-2 mt-0.5 flex-shrink-0" />
+                            <ul className="mb-8 space-y-3">
+                                {plan.features.map((feature) => (
+                                    <li key={feature} className="flex items-start gap-3 text-sm text-slate-600">
+                                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-600"><Check size={13} strokeWidth={3} /></span>
                                         <span>{feature}</span>
                                     </li>
                                 ))}
@@ -250,35 +267,32 @@ const Subscription = () => {
                             <button
                                 onClick={() => handlePurchase(plan)}
                                 disabled={processingPayment}
-                                className={`w-full py-2 rounded-md font-medium transition-colors ${
+                                className={`soft-button flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50 ${
                                     plan.recommended
-                                        ? 'bg-purple-500 text-white hover:bg-purple-600'
-                                        : 'bg-white border border-purple-500 text-purple-500 hover:bg-purple-50'
-                                } disabled:opacity-50 flex items-center justify-center gap-2`}
+                                        ? 'bg-violet-600 text-white shadow-lg shadow-violet-600/20 hover:-translate-y-0.5 hover:bg-violet-700'
+                                        : 'border border-slate-200 bg-white text-slate-800 hover:-translate-y-0.5 hover:border-violet-200 hover:bg-violet-50'
+                                }`}
                             >
                                 {processingPayment ? (
-                                    <>
-                                        <Loader2 size={16} className="animate-spin" />
-                                        <span>Processing...</span>
-                                    </>
+                                    <><Loader2 size={17} className="animate-spin" /> Processing securely…</>
                                 ) : (
-                                    <span>Purchase Plan</span>
+                                    <><span>Choose {plan.name}</span><Zap size={16} /></>
                                 )}
                             </button>
                         </div>
                     ))}
+                    </div>
+                </section>
+
+                <div className="surface-card flex items-start gap-4 p-5 sm:p-6">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-50 text-sky-700"><CreditCard size={18} /></span>
+                    <div>
+                        <h3 className="font-bold text-slate-900">How credits work</h3>
+                        <p className="mt-1 text-sm leading-6 text-slate-500">
+                            Each file upload consumes 1 credit. New users start with 5 free credits. Credits never expire and can be used at any time.
+                        </p>
+                    </div>
                 </div>
-
-                <div className="mt-8 bg-gray-50 p-4 rounded-lg border border-gray-200">
-                    <h3 className="font-medium mb-2">How credits work</h3>
-                    <p className="text-sm text-gray-600">
-                        Each file upload consumes 1 credit. New users start with 5 free credits.
-                        Credits never expire and can be used at any time. If you run out of credits,
-                        you can purchase more through one of our plans above.
-                    </p>
-                </div>
-
-
             </div>
         </DashboardLayout>
     )

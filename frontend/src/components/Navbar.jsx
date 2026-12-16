@@ -19,6 +19,9 @@ const Navbar = ({activeMenu}) => {
             {/* Left side - menu button and title*/}
             <div className="flex items-center gap-5">
                 <button
+                    type="button"
+                    aria-label={openSideMenu ? "Close navigation menu" : "Open navigation menu"}
+                    aria-expanded={openSideMenu}
                     onClick={() => setOpenSideMenu(!openSideMenu)}
                     className="block rounded-xl p-2 text-slate-600 transition-colors hover:bg-violet-50 hover:text-violet-700 lg:hidden">
                     {openSideMenu ? (
@@ -52,7 +55,7 @@ const Navbar = ({activeMenu}) => {
             {openSideMenu && (
                 <div className="fixed left-0 right-0 top-[72px] z-20 border-b border-slate-200 bg-white shadow-xl shadow-slate-900/5 lg:hidden">
                     {/* Side menu bar */}
-                    <SideMenu activeMenu={activeMenu}/>
+                    <SideMenu activeMenu={activeMenu} onNavigate={() => setOpenSideMenu(false)} />
                 </div>
             )}
         </header>
