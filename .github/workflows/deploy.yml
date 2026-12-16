@@ -1,5 +1,7 @@
 name: Deploy CloudShare to Azure
 
+permissions: {}
+
 on:
   push:
     branches:
