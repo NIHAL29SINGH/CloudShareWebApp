@@ -5,16 +5,16 @@ import SideMenu from "../components/SideMenu.jsx";
 const DashboardLayout = ({children, activeMenu}) => {
     const {user} = useUser();
     return (
-        <div>
+        <div className="min-h-screen">
             {/* Navbar component goes here*/}
             <Navbar activeMenu={activeMenu}/>
             {user && (
-                <div className="flex">
-                    <div className="max-[1080px]:hidden">
+                <div className="dashboard-shell flex">
+                    <div className="max-[1080px]:hidden shrink-0">
                         {/* Sidemenu goes here */}
                         <SideMenu activeMenu={activeMenu}/>
                     </div>
-                    <div className="grow mx-5">{children}</div>
+                    <main className="dashboard-content min-w-0 grow px-4 py-6 sm:px-7 lg:px-10 lg:py-9">{children}</main>
                 </div>
             )}
         </div>

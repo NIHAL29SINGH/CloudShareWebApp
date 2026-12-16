@@ -7,21 +7,23 @@
 
 @layer base {
     body {
-        background-color: #fcfbfc;
-        overflow-y: hidden;
+        background-color: #f7f7fb;
+        color: #24233a;
+        min-height: 100vh;
+        overflow-x: hidden;
     }
 }
 
 .input-box {
-    @apply w-full flex justify-between gap-3 text-sm text-gray-800 bg-gray-50 rounded px-4 py-3 mb-4 mt-3 border border-gray-200 outline-none;
+    @apply w-full flex justify-between gap-3 text-sm text-gray-800 bg-gray-50 rounded-xl px-4 py-3 mb-4 mt-3 border border-gray-200 outline-none;
 }
 
 .btn-primary {
-    @apply w-full text-sm font-medium text-white bg-purple-900 shadow-lg shadow-purple-800/20 p-[10px] rounded-md my-1 hover:bg-purple-700 hover:shadow-purple-900/30;
+    @apply w-full text-sm font-semibold text-white bg-violet-700 shadow-lg shadow-violet-800/20 p-[10px] rounded-xl my-1 hover:bg-violet-600 hover:shadow-violet-900/30;
 }
 
 .card {
-    @apply bg-white p-6 rounded-2xl shadow-lg shadow-gray-100 border border-gray-100;
+    @apply bg-white p-6 rounded-3xl shadow-lg shadow-slate-900/[0.03] border border-slate-200/70;
 }
 
 .landing-page {
@@ -33,7 +35,7 @@
 }
 
 .card-btn {
-    @apply flex items-center gap-3 text-[12px] font-medium text-gray-600 hover:text-purple-800 bg-gray-50 hover:bg-purple-50 px-4 py-1.5 rounded-lg border border-gray-200/50 cursor-pointer;
+    @apply flex items-center gap-3 text-[12px] font-medium text-gray-600 hover:text-violet-800 bg-gray-50 hover:bg-violet-50 px-4 py-1.5 rounded-xl border border-gray-200/50 cursor-pointer;
 }
 
 .add-btn {
@@ -41,5 +43,68 @@
 }
 
 .add-btn-fill {
-    @apply text-white bg-purple-600; /* Changed to purple-600 */
+    @apply text-white bg-violet-600;
+}
+
+.dashboard-shell {
+    background:
+        radial-gradient(ellipse at 82% 0%, rgba(201, 193, 255, 0.18), transparent 34rem),
+        #f7f7fb;
+    min-height: calc(100vh - 72px);
+}
+
+.dashboard-content {
+    animation: content-enter 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.surface-card {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(226, 228, 239, 0.9);
+    border-radius: 1.5rem;
+    box-shadow: 0 16px 44px rgba(34, 30, 78, 0.055);
+    backdrop-filter: blur(16px);
+}
+
+.upload-dropzone {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(118, 101, 238, 0.1), transparent 48%),
+        linear-gradient(145deg, #fff, #faf9ff);
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.upload-dropzone:hover {
+    border-color: #9387f0;
+    box-shadow: 0 18px 50px rgba(89, 73, 203, 0.1);
+    transform: translateY(-2px);
+}
+
+.file-row {
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.file-row:hover {
+    background-color: #f8f7ff;
+}
+
+.ambient-orb {
+    animation: ambient-float 8s ease-in-out infinite;
+}
+
+@keyframes content-enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ambient-float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -12px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
