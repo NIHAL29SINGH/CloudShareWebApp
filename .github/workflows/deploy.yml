@@ -24,7 +24,7 @@ jobs:
           printf '%s\n' "$AZURE_SSH_KEY" > ~/.ssh/azure_deploy_key
           chmod 600 ~/.ssh/azure_deploy_key
 
-          ssh-keyscan -H "$AZURE_HOST" >> ~/.ssh/known_hosts
+          ssh-keyscan -T 30 -H "$AZURE_HOST" >> ~/.ssh/known_hosts
 
           ssh -i ~/.ssh/azure_deploy_key \
             "$AZURE_USERNAME@$AZURE_HOST" \
